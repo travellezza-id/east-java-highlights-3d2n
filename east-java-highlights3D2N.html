@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>East Java Highlights — Ijen, Tumpak Sewu & Bromo | Travellezza</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --night:#0E1014;
+  --panel:#171A21;
+  --panel-2:#1E222B;
+  --line:#2A2F3A;
+  --bluefire:#4F8FFF;
+  --bluefire-soft:#2B5FD9;
+  --sunrise:#FF8952;
+  --sand:#EDE7DA;
+  --muted:#9096A3;
+  --white:#FAF8F4;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--night);
+  color:var(--sand);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,.display{
+  font-family:'Space Grotesk',sans-serif;
+  letter-spacing:-0.01em;
+  color:var(--white);
+}
+
+.mono{font-family:'JetBrains Mono',monospace;}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+a{color:inherit;text-decoration:none;}
+
+/* glow divider - signature element (evokes Ijen's blue flame) */
+.flame-divider{
+  height:3px;
+  width:100%;
+  margin:0 auto;
+  background:linear-gradient(90deg, transparent, var(--bluefire) 20%, #9FC2FF 50%, var(--bluefire) 80%, transparent);
+  filter:blur(0.4px);
+  box-shadow:0 0 24px 4px rgba(79,143,255,0.55);
+  opacity:0.85;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow:hidden;
+  padding-bottom:14vh;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(79,143,255,0.16), transparent 60%),
+    radial-gradient(ellipse 70% 40% at 80% 100%, rgba(255,137,82,0.10), transparent 60%),
+    var(--night);
+}
+.hero > .wrap{
+  position:relative;
+  z-index:2;
+}
+.hero-ridge{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:16vh;
+  min-height:110px;
+  z-index:1;
+  pointer-events:none;
+}
+.hero-ridge svg{position:absolute;bottom:-2px;width:100%;height:100%;}
+
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--bluefire);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:22px;
+}
+.eyebrow::before{
+  content:'';
+  width:7px;height:7px;border-radius:50%;
+  background:var(--bluefire);
+  box-shadow:0 0 10px 2px rgba(79,143,255,0.8);
+}
+
+.hero h1{
+  font-size:clamp(40px, 7vw, 78px);
+  font-weight:700;
+  line-height:1.02;
+  margin-bottom:20px;
+}
+.hero h1 span{
+  background:linear-gradient(90deg, var(--bluefire), var(--sunrise));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-sub{
+  max-width:560px;
+  font-size:17.5px;
+  color:var(--muted);
+  margin-bottom:36px;
+}
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+  margin-bottom:40px;
+  font-size:14px;
+  color:var(--sand);
+}
+.hero-meta .item{display:flex;align-items:center;gap:8px;}
+.hero-meta svg{width:16px;height:16px;stroke:var(--bluefire);flex-shrink:0;}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;position:relative;z-index:5;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:15px 28px;
+  border-radius:2px;
+  font-weight:600;
+  font-size:14.5px;
+  transition:all .2s ease;
+  border:1px solid transparent;
+  position:relative;
+  z-index:5;
+  cursor:pointer;
+  pointer-events:auto;
+}
+.btn-primary{
+  background:var(--bluefire);
+  color:#0E1014;
+}
+.btn-primary:hover{background:#79A8FF;}
+.btn-ghost{
+  border-color:var(--line);
+  color:var(--sand);
+}
+.btn-ghost:hover{border-color:var(--bluefire);color:var(--bluefire);}
+
+/* ---------- SECTION GENERIC ---------- */
+section{padding:100px 0;}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head .eyebrow{margin-bottom:16px;}
+.section-head h2{font-size:clamp(28px,4vw,40px);font-weight:600;margin-bottom:14px;}
+.section-head p{color:var(--muted);font-size:16px;}
+
+/* ---------- DESTINATIONS ---------- */
+.dest-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.dest-card{
+  background:var(--panel);
+  padding:36px 30px;
+  position:relative;
+}
+.dest-card .icon{width:34px;height:34px;stroke:var(--bluefire);margin-bottom:22px;}
+.dest-card h3{font-size:19px;font-weight:600;margin-bottom:10px;}
+.dest-card p{font-size:14px;color:var(--muted);margin-bottom:16px;}
+.dest-card ul{list-style:none;font-size:13.5px;color:var(--sand);}
+.dest-card li{padding:5px 0;border-top:1px solid var(--line);}
+.dest-card li:first-child{border-top:none;}
+
+/* ---------- PRICING ---------- */
+.price-table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.price-table th,.price-table td{
+  padding:18px 24px;
+  text-align:left;
+  font-size:15px;
+  border-bottom:1px solid var(--line);
+}
+.price-table th{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:500;
+}
+.price-table td:last-child, .price-table th:last-child{
+  font-family:'JetBrains Mono',monospace;
+  text-align:right;
+  color:var(--bluefire);
+  font-weight:600;
+}
+.price-table tr:last-child td{border-bottom:none;}
+.price-table tr.best td{color:var(--white);}
+.price-note{
+  margin-top:16px;
+  font-size:13.5px;
+  color:var(--muted);
+  padding-left:2px;
+}
+.price-note strong{color:var(--sunrise);}
+
+/* ---------- INCLUDED / EXCLUDED ---------- */
+.incl-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.incl-col h3{
+  font-size:13px;
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.incl-col.yes h3{color:var(--bluefire);}
+.incl-col.no h3{color:var(--muted);}
+.incl-col ul{list-style:none;}
+.incl-col li{
+  display:flex;gap:12px;
+  font-size:14.5px;
+  padding:10px 0;
+  color:var(--sand);
+}
+.incl-col.no li{color:var(--muted);}
+.incl-col svg{width:16px;height:16px;flex-shrink:0;margin-top:3px;}
+.incl-col.yes svg{stroke:var(--bluefire);}
+.incl-col.no svg{stroke:var(--muted);}
+
+/* ---------- ITINERARY (timeline: real chronology, so numbering/time is justified) ---------- */
+.day-block{margin-bottom:64px;}
+.day-head{
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  margin-bottom:32px;
+}
+.day-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  color:var(--night);
+  background:var(--bluefire);
+  padding:5px 10px;
+}
+.day-block:nth-of-type(3) .day-num{background:var(--sunrise);}
+.day-head h3{font-size:22px;font-weight:600;}
+.day-head .loc{color:var(--muted);font-size:14px;}
+
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{
+  content:'';
+  position:absolute;left:5px;top:6px;bottom:6px;
+  width:1px;
+  background:var(--line);
+}
+.tl-item{position:relative;padding-bottom:22px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:'';
+  position:absolute;left:-28px;top:5px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--night);
+  border:2px solid var(--bluefire);
+}
+.day-block:nth-of-type(3) .tl-item::before{border-color:var(--sunrise);}
+.tl-time{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  color:var(--bluefire);
+  margin-right:14px;
+}
+.day-block:nth-of-type(3) .tl-time{color:var(--sunrise);}
+.tl-text{font-size:15px;color:var(--sand);}
+.tl-text.muted{color:var(--muted);}
+
+/* ---------- PACKING LIST ---------- */
+.pack-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.pack-item{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:20px 18px;
+  font-size:13.5px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.pack-item svg{width:18px;height:18px;stroke:var(--sunrise);flex-shrink:0;}
+
+/* ---------- NOTES ---------- */
+.notes-box{
+  background:var(--panel);
+  border-left:2px solid var(--sunrise);
+  padding:28px 32px;
+}
+.notes-box p{font-size:14.5px;color:var(--sand);margin-bottom:10px;}
+.notes-box p:last-child{margin-bottom:0;}
+.notes-box strong{color:var(--sunrise);}
+
+/* ---------- FOOTER / CTA ---------- */
+.footer-cta{
+  background:linear-gradient(180deg, var(--night), #14171C 60%, #191313 100%);
+  padding:110px 0 60px;
+  text-align:center;
+  position:relative;
+}
+.footer-cta h2{font-size:clamp(30px,5vw,48px);margin-bottom:18px;}
+.footer-cta p{color:var(--muted);max-width:480px;margin:0 auto 36px;font-size:16px;}
+.footer-brand{
+  margin-top:90px;
+  padding-top:36px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  font-size:13px;
+  color:var(--muted);
+}
+.footer-brand .name{font-family:'Space Grotesk',sans-serif;color:var(--white);font-weight:600;font-size:15px;}
+
+/* ---------- WHATSAPP FLOATING BUTTON ---------- */
+.wa-float{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#25D366;
+  color:#0E1014;
+  padding:14px 20px;
+  border-radius:999px;
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:14.5px;
+  box-shadow:0 6px 24px rgba(0,0,0,0.4), 0 0 0 0 rgba(37,211,102,0.5);
+  transition:transform .2s ease, box-shadow .2s ease;
+  animation:wa-pulse 2.4s ease-in-out infinite;
+}
+.wa-float:hover{transform:translateY(-2px);}
+.wa-float svg{width:20px;height:20px;flex-shrink:0;}
+@keyframes wa-pulse{
+  0%{box-shadow:0 6px 24px rgba(0,0,0,0.4), 0 0 0 0 rgba(37,211,102,0.45);}
+  70%{box-shadow:0 6px 24px rgba(0,0,0,0.4), 0 0 0 12px rgba(37,211,102,0);}
+  100%{box-shadow:0 6px 24px rgba(0,0,0,0.4), 0 0 0 0 rgba(37,211,102,0);}
+}
+@media(prefers-reduced-motion: reduce){
+  .wa-float{animation:none;}
+}
+.btn-whatsapp{
+  background:#25D366;
+  color:#0E1014;
+}
+.btn-whatsapp:hover{background:#3FE07A;}
+
+@media(max-width:820px){
+  .dest-grid{grid-template-columns:1fr;}
+  .incl-grid{grid-template-columns:1fr;gap:48px;}
+  .pack-grid{grid-template-columns:1fr 1fr;}
+  section{padding:70px 0;}
+  .price-table th,.price-table td{padding:16px 16px;font-size:14px;}
+  .wa-float span{display:none;}
+  .wa-float{padding:14px;bottom:18px;right:18px;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Travellezza · East Java, Indonesia</div>
+    <h1>Ijen Blue Fire, <span>Tumpak Sewu</span> &amp; Bromo Sunrise</h1>
+    <p class="hero-sub">A 3-day, 2-night small-group journey through East Java's most striking volcanic and waterfall landscapes — guided from start to finish, with everything handled for you.</p>
+
+    <div class="hero-meta">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2v20M2 12h20"/></svg>3 Days / 2 Nights</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Daily Departure</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Small Group · Min. 2 Guests</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87M16 3.13a4 4 0 0 1 0 7.75M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>Start: Banyuwangi</div>
+    </div>
+
+    <div class="cta-row">
+      <a href="#pricing" class="btn btn-primary">See Pricing</a>
+      <a href="#itinerary" class="btn btn-ghost">View Full Itinerary</a>
+    </div>
+  </div>
+
+  <div class="hero-ridge">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+      <path d="M0,300 L0,180 L120,140 L260,200 L380,90 L520,170 L650,60 L800,160 L950,110 L1100,190 L1200,150 L1200,300 Z" fill="#171A21"/>
+      <path d="M0,300 L0,230 L150,200 L300,240 L450,190 L600,230 L750,180 L900,220 L1050,200 L1200,240 L1200,300 Z" fill="#0E1014"/>
+    </svg>
+  </div>
+</div>
+
+<div class="flame-divider"></div>
+
+<!-- ================= DESTINATIONS ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What You'll See</div>
+      <h2>Three landscapes, one unforgettable trip</h2>
+      <p>Each day is built around a single, standout destination — timed to give you the best light, the smallest crowds, and enough time to actually take it in.</p>
+    </div>
+
+    <div class="dest-grid">
+      <div class="dest-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M8 3v4M8 21v-6M16 3v10M16 21v-2M4 21l4-10 4 6 4-12 4 16"/></svg>
+        <h3>Kawah Ijen</h3>
+        <p>A pre-dawn trek to witness the world-famous electric-blue flames, followed by sunrise over the turquoise crater lake.</p>
+        <ul>
+          <li>Blue Fire phenomenon*</li>
+          <li>Sunrise crater view</li>
+          <li>Local guide included</li>
+        </ul>
+      </div>
+      <div class="dest-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 3c0 6 2 8 2 12a4 4 0 0 1-8 0M14 3c0 6 2 8 2 12a4 4 0 0 1-8 0M22 3c0 6 -2 8 -2 12a4 4 0 0 1-4 4"/></svg>
+        <h3>Tumpak Sewu</h3>
+        <p>Often called Indonesia's most dramatic waterfall — a wide curtain of falling water reached by a short trek through a river gorge.</p>
+        <ul>
+          <li>Waterfall trek</li>
+          <li>Goa Tetes cave stop</li>
+          <li>Photography time</li>
+        </ul>
+      </div>
+      <div class="dest-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="13" r="4"/><path d="M2 20h20M12 2v3M4.5 9 6 10.5M19.5 9 18 10.5"/></svg>
+        <h3>Mount Bromo</h3>
+        <p>A 4x4 jeep tour across the Sea of Sand to King Kong Hill for sunrise, then the crater, savanna, and Teletubbies Hill.</p>
+        <ul>
+          <li>Jeep tour included</li>
+          <li>Sunrise viewpoint</li>
+          <li>Bromo National Park</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Per-person rates</h2>
+      <p>Priced per group size — the more travelers in your group, the lower the per-person rate. All prices in Indonesian Rupiah (IDR).</p>
+    </div>
+
+    <table class="price-table">
+      <thead>
+        <tr><th>Group Size</th><th>Per Person</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2 Guests</td><td>IDR 2,850,000</td></tr>
+        <tr><td>3 Guests</td><td>IDR 2,450,000</td></tr>
+        <tr><td>4 Guests</td><td>IDR 2,050,000</td></tr>
+        <tr><td>5 Guests</td><td>IDR 1,750,000</td></tr>
+        <tr><td>6 Guests</td><td>IDR 1,525,000</td></tr>
+        <tr class="best"><td>10+ Guests</td><td>IDR 1,450,000</td></tr>
+      </tbody>
+    </table>
+    <p class="price-note">Custom rates available for larger groups — <strong>contact us for a quote.</strong> A surcharge of 20–25% applies during peak season (Eid, Christmas &amp; New Year).</p>
+  </div>
+</section>
+
+<div class="flame-divider" style="max-width:1080px;margin:0 auto;"></div>
+
+<!-- ================= INCLUDED / EXCLUDED ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Know Before You Go</div>
+      <h2>What's included</h2>
+      <p>This is a premium small-group experience — comfortable, well-organized, and guided throughout. Not a private tour, but never a large crowd either.</p>
+    </div>
+
+    <div class="incl-grid">
+      <div class="incl-col yes">
+        <h3>Included</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Small-group tour with comfortable transportation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Fuel &amp; parking fees</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>2 nights accommodation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>English-speaking tour assistance</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Local guide at Ijen</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>All entrance tickets (Foreign Visitor Ticket included)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Bromo Jeep Tour</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Gas mask &amp; headlamp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Mineral water &amp; trip documentation (photos)</li>
+        </ul>
+      </div>
+      <div class="incl-col no">
+        <h3>Not Included</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Meals</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Personal expenses</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Travel insurance</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Health certificate (if required)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Trekking pole (optional rental on-site)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Ijen trolley service (optional, paid on-site)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ITINERARY ================= -->
+<section id="itinerary">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Full Schedule</div>
+      <h2>Day-by-day itinerary</h2>
+      <p>Times are approximate and may shift slightly depending on weather, road conditions, or volcanic activity at Ijen.</p>
+    </div>
+
+    <div class="day-block">
+      <div class="day-head"><span class="day-num">DAY 01</span><h3>Ijen Volcano</h3><span class="loc">Banyuwangi → Paltuding → Lumajang</span></div>
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-time">00:00</span><span class="tl-text">Pick-up in Banyuwangi (hotel, ferry port, or train station)</span></div>
+        <div class="tl-item"><span class="tl-time">00:20</span><span class="tl-text">Drive to Paltuding basecamp</span></div>
+        <div class="tl-item"><span class="tl-time">01:20</span><span class="tl-text">Registration</span></div>
+        <div class="tl-item"><span class="tl-time">02:00</span><span class="tl-text">Trekking begins</span></div>
+        <div class="tl-item"><span class="tl-time">04:00</span><span class="tl-text">Arrive at the crater rim</span></div>
+        <div class="tl-item"><span class="tl-time">05:00</span><span class="tl-text muted">Blue Fire experience (subject to volcanic conditions)</span></div>
+        <div class="tl-item"><span class="tl-time">05:30</span><span class="tl-text">Sunrise &amp; crater view</span></div>
+        <div class="tl-item"><span class="tl-time">06:30</span><span class="tl-text">Free time for photography</span></div>
+        <div class="tl-item"><span class="tl-time">08:00</span><span class="tl-text">Trek back down</span></div>
+        <div class="tl-item"><span class="tl-time">10:00</span><span class="tl-text">Transfer to Lumajang · check-in near Tumpak Sewu · rest</span></div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-head"><span class="day-num">DAY 02</span><h3>Tumpak Sewu Waterfall</h3><span class="loc">Lumajang → Bromo Area</span></div>
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-time">AM</span><span class="tl-text">Breakfast, check-out, and drive to Tumpak Sewu</span></div>
+        <div class="tl-item"><span class="tl-time">·</span><span class="tl-text">Trek down to the waterfall and explore Tumpak Sewu</span></div>
+        <div class="tl-item"><span class="tl-time">·</span><span class="tl-text">Visit Goa Tetes cave</span></div>
+        <div class="tl-item"><span class="tl-time">PM</span><span class="tl-text">Continue to the Bromo area · hotel check-in</span></div>
+        <div class="tl-item"><span class="tl-time">EVE</span><span class="tl-text">Dinner and rest</span></div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-head"><span class="day-num">DAY 03</span><h3>Mount Bromo</h3><span class="loc">Bromo → Banyuwangi / Lumajang / Probolinggo</span></div>
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-time">00:30</span><span class="tl-text">Jeep tour begins</span></div>
+        <div class="tl-item"><span class="tl-time">·</span><span class="tl-text">Sunrise at King Kong Hill</span></div>
+        <div class="tl-item"><span class="tl-time">·</span><span class="tl-text">Sea of Sand (Pasir Berbisik)</span></div>
+        <div class="tl-item"><span class="tl-time">·</span><span class="tl-text">Bromo Crater</span></div>
+        <div class="tl-item"><span class="tl-time">·</span><span class="tl-text">Savanna &amp; Teletubbies Hill</span></div>
+        <div class="tl-item"><span class="tl-time">AM</span><span class="tl-text">Breakfast &amp; check-out</span></div>
+        <div class="tl-item"><span class="tl-time">END</span><span class="tl-text">Transfer to Banyuwangi, Lumajang, or Probolinggo — tour ends</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider" style="max-width:1080px;margin:0 auto;"></div>
+
+<!-- ================= PACKING ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Preparation</div>
+      <h2>What to bring</h2>
+      <p>Ijen and Bromo are cold before sunrise, often near freezing. Dress in layers.</p>
+    </div>
+    <div class="pack-grid">
+      <div class="pack-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M20 8V6a2 2 0 0 0-2-2h-2M20 16v2a2 2 0 0 1-2 2h-2"/></svg>Warm jacket</div>
+      <div class="pack-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M2 18h20M4 18V9l8-5 8 5v9"/></svg>Trekking shoes</div>
+      <div class="pack-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>Small backpack</div>
+      <div class="pack-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 13a9 9 0 0 1 18 0M3 13v6a2 2 0 0 0 2 2h2v-8H5a2 2 0 0 0-2 2Zm18 0v6a2 2 0 0 1-2 2h-2v-8h2a2 2 0 0 1 2 2Z"/></svg>Hat &amp; gloves</div>
+      <div class="pack-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l1 1 1-1a4.95 4.95 0 1 1 7 7l-9 9Z"/></svg>Personal medication</div>
+      <div class="pack-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg>Change of clothes</div>
+      <div class="pack-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>Camera</div>
+      <div class="pack-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>Headlamp (provided)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Please Note</div>
+      <h2>Important information</h2>
+    </div>
+    <div class="notes-box">
+      <p>Departures run <strong>daily</strong>, guaranteed with a minimum of <strong>2 participants</strong>.</p>
+      <p>The itinerary may change depending on <strong>weather, volcanic activity, traffic, or local conditions</strong> — your safety comes first.</p>
+      <p>A surcharge of <strong>20–25%</strong> applies during peak season (Eid Holiday, Christmas &amp; New Year).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER / CTA ================= -->
+<div class="footer-cta">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Ready When You Are</div>
+    <h2>Let's plan your East Java trip</h2>
+    <p>Tell us your travel dates and group size — we'll confirm availability and send a personalized quote.</p>
+    <div class="cta-row" style="justify-content:center;">
+      <a href="https://wa.me/628813454702?text=Hi%20Travellezza%2C%20I%27m%20interested%20in%20the%20East%20Java%20Highlights%20tour%20(Ijen%2C%20Tumpak%20Sewu%20%26%20Bromo).%20Could%20you%20share%20availability%20and%20a%20quote%3F" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+        Request a Quote via WhatsApp
+      </a>
+    </div>
+
+    <div class="footer-brand">
+      <div class="name">Travellezza.id</div>
+      <div>Discover Indonesia Beyond the Destination.</div>
+      <div>Local Travel Expert · Small Group Experience · English-Friendly Assistance</div>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/628813454702?text=Hi%20Travellezza%2C%20I%27m%20interested%20in%20the%20East%20Java%20Highlights%20tour%20(Ijen%2C%20Tumpak%20Sewu%20%26%20Bromo).%20Could%20you%20share%20availability%20and%20a%20quote%3F" target="_blank" rel="noopener" class="wa-float" aria-label="Contact us on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    var id = link.getAttribute('href').slice(1);
+    var target = document.getElementById(id);
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+</script>
+</body>
+</html>
